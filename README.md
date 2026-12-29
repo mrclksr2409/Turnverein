@@ -9,6 +9,7 @@ WordPress plugin for managing sports facilities, trainers, groups and training t
 - Manage groups with assigned trainers.
 - Weekly training schedule (Belegungsplan) per facility.
 - Shortcodes for the frontend (see below).
+- AI access: manage all of this through an MCP plugin (WordPress 6.9+, see below).
 
 ## Shortcodes
 
@@ -21,6 +22,31 @@ WordPress plugin for managing sports facilities, trainers, groups and training t
 **Custom title:** `titel="Any text"` replaces the automatic heading when a single group or facility is shown; otherwise it appears as an additional heading above the whole output. `ebene` sets the level of the top-most heading (`h2`–`h6`, default `h3`) – also for the automatic group/facility headings; below a custom title they are one level lower. Typographic quotes (`„…“`, `“…”`) are accepted as well.
 
 The matching shortcode for a single facility or group is shown on its detail page in the admin.
+
+## AI access (MCP)
+
+On WordPress 6.9 and higher, the plugin registers its functions with the Abilities API. A plugin that offers abilities as MCP tools, such as [Easy MCP AI](https://docs.easymcpai.com/), makes them available to AI clients. Turnverein Manager itself opens no additional access to the site.
+
+| Ability | Purpose | Access |
+|---|---|---|
+| `turnverein/facilities-query` | Search facilities | Read |
+| `turnverein/facility-create`, `turnverein/facility-update` | Create or change a facility | Write |
+| `turnverein/facility-delete` | Delete a facility **and all of its training times** | Destructive |
+| `turnverein/trainers-query` | Search trainers, by group | Read |
+| `turnverein/trainer-create`, `turnverein/trainer-update` | Create or change a trainer | Write |
+| `turnverein/trainer-delete` | Delete a trainer; groups and training times are kept | Destructive |
+| `turnverein/groups-query` | Search groups with trainers and training times, by trainer or age | Read |
+| `turnverein/group-create`, `turnverein/group-update` | Create or change a group and its trainers | Write |
+| `turnverein/group-delete` | Delete a group; its training times become free slots | Destructive |
+| `turnverein/schedule-query` | Read the Belegungsplan by facility, weekday, group or trainer, or only free slots | Read |
+| `turnverein/slot-create`, `turnverein/slot-update` | Create or change a training time; overlaps in the same facility are saved and reported | Write |
+| `turnverein/slot-delete` | Delete a training time | Destructive |
+
+- **Permissions:** the same as in the admin, `manage_options` (administrators).
+- **Personal data:** `turnverein/trainers-query` returns the email address, phone number, license and picture of the trainers to the AI client. Switch it off if you do not want that. The group and schedule queries contain the names of the trainers.
+- **No undo:** there is no trash and there are no drafts or revisions. Changes are live immediately, deleted entries are gone.
+
+In Easy MCP AI you switch the abilities on and off under **Easy MCP AI → Tools**; with its default settings, the four read abilities are switched on automatically and the others stay off until you enable them.
 
 ## Documentation
 
@@ -47,6 +73,11 @@ This plugin uses the [Plugin Update Checker](https://github.com/YahnisElsts/plug
 WordPress checks for updates automatically (every 12 hours by default). You can trigger a manual check under **Plugins → Check for updates**.
 
 ## Changelog
+
+### 1.7.0 — 2026-12-29
+- Added: AI access. Facilities, trainers, groups and training times can be read and managed through the WordPress Abilities API (WordPress 6.9+), e.g. with an MCP plugin.
+- Fixed: training times of a deleted group now become free slots; a deleted trainer is removed from the groups.
+- Fixed: the admin forms stored a backslash before quotes and apostrophes.
 
 ### 1.6.2 — 2026-11-08
 - Geändert: Plugin Update Checker auf v6.0 aktualisiert.
