@@ -161,11 +161,11 @@ class Turnverein_Admin {
             if ( $action === 'save' ) {
                 $id = (int) ( $_POST['id'] ?? 0 );
                 if ( $id ) {
-                    $repo->update( $id, $_POST );
+                    $repo->update( $id, wp_unslash( $_POST ) );
                     $ss_id  = $id;
                     $notice = array( 'success', 'Sportstätte aktualisiert.' );
                 } else {
-                    $ss_id  = $repo->create( $_POST );
+                    $ss_id  = $repo->create( wp_unslash( $_POST ) );
                     $notice = array( 'success', 'Sportstätte angelegt. Jetzt Trainingszeiten eintragen.' );
                 }
             } elseif ( $action === 'delete' ) {
@@ -184,7 +184,7 @@ class Turnverein_Admin {
 
             if ( $action === 'save_slot' ) {
                 $slot_id   = (int) ( $_POST['slot_id'] ?? 0 );
-                $slot_data = $_POST;
+                $slot_data = wp_unslash( $_POST );
 
                 // Gewählter Trainer muss der Gruppe zugeordnet sein.
                 $gruppe_id  = (int) ( $slot_data['gruppe_id'] ?? 0 );
@@ -254,10 +254,10 @@ class Turnverein_Admin {
 
             if ( $action === 'save' ) {
                 if ( $id ) {
-                    $repo->update( $id, $_POST );
+                    $repo->update( $id, wp_unslash( $_POST ) );
                     $notice = array( 'success', 'Trainer aktualisiert.' );
                 } else {
-                    $id     = $repo->create( $_POST );
+                    $id     = $repo->create( wp_unslash( $_POST ) );
                     $notice = array( 'success', 'Trainer angelegt.' );
                 }
             } elseif ( $action === 'delete' ) {
@@ -306,7 +306,7 @@ class Turnverein_Admin {
 
             if ( $action === 'save' ) {
                 // Collect trainer_ids from POST (checkboxes → array or empty).
-                $post_data                = $_POST;
+                $post_data                = wp_unslash( $_POST );
                 $post_data['trainer_ids'] = array_map( 'intval', (array) ( $_POST['trainer_ids'] ?? array() ) );
 
                 if ( $id ) {
@@ -317,6 +317,7 @@ class Turnverein_Admin {
                     $notice = array( 'success', 'Gruppe angelegt.' );
                 }
             } elseif ( $action === 'delete' ) {
+                $tz->clear_gruppe( $id );
                 $repo->delete( $id );
                 $id     = 0;
                 $notice = array( 'success', 'Gruppe gelöscht.' );

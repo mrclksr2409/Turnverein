@@ -71,14 +71,21 @@ class Turnverein_Gruppen {
         global $wpdb;
         $wpdb->insert( $this->table, $this->sanitize( $data ) );
         $id = $wpdb->insert_id;
+        if ( ! $id ) {
+            return 0;
+        }
         $this->sync_trainers( $id, $data['trainer_ids'] ?? array() );
         return $id;
     }
 
     public function update( $id, $data ) {
         global $wpdb;
-        $wpdb->update( $this->table, $this->sanitize( $data ), array( 'id' => (int) $id ) );
+        $updated = $wpdb->update( $this->table, $this->sanitize( $data ), array( 'id' => (int) $id ) );
+        if ( false === $updated ) {
+            return false;
+        }
         $this->sync_trainers( $id, $data['trainer_ids'] ?? array() );
+        return $updated;
     }
 
     public function delete( $id ) {
