@@ -35,6 +35,7 @@ class Turnverein_Trainer {
 
     public function delete( $id ) {
         global $wpdb;
+        $wpdb->delete( $wpdb->prefix . 'tv_gruppen_trainer', array( 'trainer_id' => (int) $id ) );
         return $wpdb->delete( $this->table, array( 'id' => (int) $id ) );
     }
 

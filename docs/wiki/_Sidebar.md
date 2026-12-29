@@ -8,6 +8,7 @@
 - [[Trainer]]
 - [[Gruppen]]
 - [[Belegungsplan]]
+- [[KI-Zugriff]]
 
 **Website**
 - [[Shortcodes]]

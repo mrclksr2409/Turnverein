@@ -15,6 +15,7 @@ Willkommen in der Dokumentation des **Turnverein Manager**, einem WordPress-Plug
 | **Gruppen** | Name, Altersbereich, max. Mitglieder, Beschreibung · beliebig viele Trainer je Gruppe · Übersicht aller Trainingszeiten |
 | **Belegungsplan** | Wochenplan aller Sportstätten im Admin · optional ein bestimmter Trainer je Slot |
 | **Shortcodes** | Sportstätten-Tabelle, Trainer je Gruppe, Belegungsplan (gesamt, je Sportstätte, je Gruppe) – mit eigenen Überschriften |
+| **KI-Zugriff** | Daten über ein MCP-Plugin lesen und pflegen (ab WordPress 6.9) |
 | **Updates** | Automatische Updates direkt aus GitHub (Branch `main`) |
 
 ## Schnellstart
@@ -36,6 +37,7 @@ Willkommen in der Dokumentation des **Turnverein Manager**, einem WordPress-Plug
   - [[Trainer]]
   - [[Gruppen]]
   - [[Belegungsplan]]
+  - [[KI-Zugriff]]
 - **Ausgabe auf der Website**
   - [[Shortcodes]] (Übersicht)
   - [[Shortcode tv_belegungsplan]]

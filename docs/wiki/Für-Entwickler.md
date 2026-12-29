@@ -11,7 +11,8 @@ turnverein/
 │   ├── class-trainer.php          Repository Trainer (inkl. Bild-Helfer)
 │   ├── class-gruppen.php          Repository Gruppen + Trainer-Zuordnung
 │   ├── class-trainingszeiten.php  Repository Slots + Belegungsplan-Abfrage
-│   └── class-shortcodes.php       Alle Frontend-Shortcodes (ohne CSS)
+│   ├── class-shortcodes.php       Alle Frontend-Shortcodes (ohne CSS)
+│   └── class-abilities.php        Funktionen für KI-Clients (Abilities API)
 ├── admin/
 │   ├── class-admin.php            Menüs, Formularverarbeitung, AJAX, Assets
 │   └── views/                     Admin-Templates

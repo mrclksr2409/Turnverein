@@ -138,6 +138,15 @@ class Turnverein_Trainingszeiten {
         ) );
     }
 
+    /** Macht alle Slots einer Gruppe zu freien Slots (z.B. beim Löschen der Gruppe). */
+    public function clear_gruppe( $gruppe_id ) {
+        global $wpdb;
+        return $wpdb->query( $wpdb->prepare(
+            "UPDATE {$this->table} SET gruppe_id = NULL, trainer_id = NULL WHERE gruppe_id = %d",
+            (int) $gruppe_id
+        ) );
+    }
+
     private function sanitize( $data ) {
         $gruppe_id = ! empty( $data['gruppe_id'] ) ? (int) $data['gruppe_id'] : null;
 
